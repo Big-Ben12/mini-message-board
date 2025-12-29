@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .message {
+      border-bottom: 1px solid #ddd;
+      padding: 1rem 0;
+    }
+    .message:last-child {
+      border-bottom: none;
+    }
+    .message-user {
+      font-weight: bold;
+      color: #3498db;
+    }
+    .message-text {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+    }
+    .message-date {
+      font-size: 0.9rem;
+      color: #888;
+    }
+    .add-button {
+      display: block;
+      width: max-content;
+      margin: 1rem auto 0;
+      padding: 0.6rem 1.5rem;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .add-button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><%= title %></h1>
+
+    <% if (messages.length > 0) { %>
+      <% messages.forEach(function(message) { %>
+        <div class="message">
+          <div class="message-user"><%= message.user %></div>
+          <div class="message-text"><%= message.text %></div>
+          <div class="message-date"><%= message.added.toLocaleString() %></div>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <p>No messages yet. Be the first to post!</p>
+    <% } %>
+    
+    <a href="/new" class="add-button">Add a New Message</a>
+  </div>
+</body>
+</html>
